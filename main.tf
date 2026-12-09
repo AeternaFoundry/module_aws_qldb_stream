@@ -14,5 +14,13 @@ resource "aws_qldb_stream" "qldb_streams" {
     aggregation_enabled = each.value.kinesis_configuration.aggregation_enabled
     stream_arn          = each.value.kinesis_configuration.stream_arn
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 
